@@ -12,7 +12,7 @@
 Starting with release 0.4.3, binaries (including `QuantLib`) are provided via the [ghrr drat repo](http://ghrr.github.io/drat) and can be installed in R console simply, with the following commands:
 
 ```r
-if (!require("ghrr")) install.packages("drat")
+if (!require("drat")) install.packages("drat")
 drat::addRepo("ghrr")
 install.packages("RQuantLib", type="binary")
 ```

@@ -2,7 +2,7 @@
 
 `RQuantLib` is an R interface to the C++ library [QuantLib](http://quantlib.org). Currently, no binary packages of `RQuantLib` are being provided by [CRAN](https://cran.r-project.org). So users typically need to install `QuantLib` in order to compile `RQuantLib` from source, and then run it. 
 
-**Note:**
+**NB:**
 
 1. It may take considerable time (_i.e., possibly several hours) to compile `QuantLib` from source. Thus, we recommend to install binary version directly if it is possible.
 1. `RQuantLib` refers to the R package, while `QuantLib` refers to the C++ Quantitative library that `RQuantLib` uses. Please do not confuse the two terms.
@@ -23,7 +23,7 @@ install.packages("RQuantLib", type="binary")
 1. Install [Homebrew](http://brew.sh), so that you can use Homebrew to manage packages on OSX:  
    `/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
 1. `brew install boost` to install [boost](http://www.boost.org) (a C++ library needed by `QuantLib`). You might need to accept the license of XCode or install XCode, just follow the message that pops up in the terminal;
-1. `brew install quantlib` to install the pre-built binary version of `QuantLib`;
+1. `brew install quantlib --with-intraday` to install the pre-built binary version of `QuantLib` with intraday feature;
 1. `quantlib-config --version` to check your `QuantLib` version;
 1. If the version of `QuantLib` is lower than 1.9.1, you need to do an extra job that is to add five `inline` in `multicurvesensitivities.hpp`, see https://github.com/lballabio/QuantLib/pull/161. You can edit the file via `sudo vi /usr/local/include/ql/experimental/termstructures/multicurvesensitivities.hpp`;
 1. `brew link quantlib` to create the [symbolic link](https://en.wikipedia.org/wiki/Symbolic_link) for `QuantLib`, in case of failing to link automatically;
@@ -31,7 +31,7 @@ install.packages("RQuantLib", type="binary")
 
 **Note:**
 
-Currently, the binary version of `QuantLib` from Homebrew does not include the feature of `intraday`, see https://github.com/Homebrew/homebrew-core/blob/f304396729588d1dc1501c0f69e0b07f9698ca6e/Formula/quantlib.rb. If you need to use this feature, you have to [install `QuantLib` from the source](http://quantlib.org/install/macosx.shtml). Be careful, when using `Homebrew` to install, you need to replace all the `/opt/local/` in the instruction with `/usr/local/`.
+If you want to install `QuantLib` from the source, please look up the instruction [here](http://quantlib.org/install/macosx.shtml). Be careful, when using `Homebrew` to install, you need to replace all the `/opt/local/` in the instruction with `/usr/local/`.
 
 ### Debian and Ubuntu
 

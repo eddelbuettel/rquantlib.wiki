@@ -23,7 +23,7 @@ install.packages("RQuantLib", type="binary")
 1. Install [Homebrew](http://brew.sh), so that you can use Homebrew to manage packages on OSX:  
    `/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
 1. `brew install boost` to install [boost](http://www.boost.org) (a C++ library needed by `QuantLib`). You might need to accept the license of XCode or install XCode, just follow the message that pops up in the terminal;
-1. `brew install quantlib --with-intraday` to install the pre-built binary version of `QuantLib` with intraday feature;
+1. `brew install quantlib --with-intraday` to install the pre-built binary version of `QuantLib` with intraday feature; 
 1. `quantlib-config --version` to check your `QuantLib` version;
 1. If the version of `QuantLib` is lower than 1.9.1, you need to do an extra job that is to add five `inline` in `multicurvesensitivities.hpp`, see https://github.com/lballabio/QuantLib/pull/161. You can edit the file via `sudo vi /usr/local/include/ql/experimental/termstructures/multicurvesensitivities.hpp`;
 1. `brew link quantlib` to create the [symbolic link](https://en.wikipedia.org/wiki/Symbolic_link) for `QuantLib`, in case of failing to link automatically;
@@ -31,7 +31,12 @@ install.packages("RQuantLib", type="binary")
 
 **Note:**
 
+Regarding 4, `brew install quantlib --with-intraday` no longer works, but `brew install quantlib` includes intraday feature (2021-9-17 at the point of writing) https://github.com/eddelbuettel/rquantlib/issues/141#issuecomment-658346150
+
 If you want to install `QuantLib` from the source, please look up the instruction [here](http://quantlib.org/install/macosx.shtml). Be careful, when using `Homebrew` to install, you need to replace all the `/opt/local/` in the instruction with `/usr/local/`.
+
+
+
 
 ### Debian and Ubuntu
 

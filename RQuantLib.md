@@ -31,9 +31,9 @@ install.packages("RQuantLib", type="binary")
 
 **Note:**
 
-4. `brew install quantlib --with-intraday` no longer works, but `brew install quantlib` includes intraday feature [#141](https://github.com/eddelbuettel/rquantlib/issues/141#issuecomment-658346150)
+`brew install quantlib --with-intraday` no longer works, but `brew install quantlib` includes intraday feature currently [#141](https://github.com/eddelbuettel/rquantlib/issues/141#issuecomment-658346150) (Checked at 2021-09-18)
 
-8. If you encounter compiling error with this code, try disabling your `Makevars` to use apple-default compliers. 
+If you encounter compiling error with `install.packages("RQuantLib", configure.args = "--with-boost-include=/usr/local/include/ --with-boost-lib=/usr/local/lib/", type = "source")`, try disabling your `Makevars` to use apple-default compliers. 
 
 If you want to install `QuantLib` from the source, please look up the instruction [here](http://quantlib.org/install/macosx.shtml). Be careful, when using `Homebrew` to install, you need to replace all the `/opt/local/` in the instruction with `/usr/local/`.
 

@@ -17,7 +17,7 @@ drat::addRepo("ghrr")
 install.packages("RQuantLib", type="binary")
 ```
 
-### Mac OSX (Sierra)
+### Mac OSX (Sierra) (Big Sur)
 
 1. Open the [terminal](https://en.wikipedia.org/wiki/Apple_Terminal), where you need to execute the commands;
 1. Install [Homebrew](http://brew.sh), so that you can use Homebrew to manage packages on OSX:  
@@ -31,7 +31,9 @@ install.packages("RQuantLib", type="binary")
 
 **Note:**
 
-Regarding 4, `brew install quantlib --with-intraday` no longer works, but `brew install quantlib` includes intraday feature (2021-9-17 at the point of writing) https://github.com/eddelbuettel/rquantlib/issues/141#issuecomment-658346150
+4. `brew install quantlib --with-intraday` no longer works, but `brew install quantlib` includes intraday feature [#141](https://github.com/eddelbuettel/rquantlib/issues/141#issuecomment-658346150)
+
+8. If you encounter compiling error with this code, try disabling your `Makevars` to use apple-default compliers. 
 
 If you want to install `QuantLib` from the source, please look up the instruction [here](http://quantlib.org/install/macosx.shtml). Be careful, when using `Homebrew` to install, you need to replace all the `/opt/local/` in the instruction with `/usr/local/`.
 

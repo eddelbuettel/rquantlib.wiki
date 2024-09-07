@@ -19,22 +19,25 @@ install.packages("RQuantLib", type="binary")
 
 ### MacOS
 
+1. Ensure that Apple’s Command Line Tools for Xcode (which includes clang) are installed.
 1. Open the [terminal](https://en.wikipedia.org/wiki/Apple_Terminal), where you need to execute the commands;
 1. Install [Homebrew](http://brew.sh), so that you can use Homebrew to manage packages on OSX:  
    `/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
 1. `brew install boost` to install [boost](http://www.boost.org) (a C++ library needed by `QuantLib`). You might need to accept the license of XCode or install XCode, just follow the message that pops up in the terminal;
-1. `brew install quantlib --with-intraday` to install the pre-built binary version of `QuantLib` with intraday feature; 
-1. `quantlib-config --version` to check your `QuantLib` version;
-1. If the version of `QuantLib` is lower than 1.9.1, you need to do an extra job that is to add five `inline` in `multicurvesensitivities.hpp`, see https://github.com/lballabio/QuantLib/pull/161. You can edit the file via `sudo vi /usr/local/include/ql/experimental/termstructures/multicurvesensitivities.hpp`;
-1. `brew link quantlib` to create the [symbolic link](https://en.wikipedia.org/wiki/Symbolic_link) for `QuantLib`, in case of failing to link automatically;
-1. (In R console)`install.packages("RQuantLib", configure.args = "--with-boost-include=/usr/local/include/ --with-boost-lib=/usr/local/lib/", type = "source")` to install RQuantLib packages from source.
-
+1. In R console, install with
+```r
+install.packages(
+  "RQuantLib", 
+  type = "source",
+  configure.args = 
+    c("--with-boost-include=/opt/homebrew/opt/boost/include/"),
+  configure.vars = 
+    c("CPPFLAGS='-DQL_HIGH_RESOLUTION_DATE'") # for intraday calculations
+)
+```
 **Note:**
 
-(4) `brew install quantlib --with-intraday` no longer works, and it does not come with the intraday feature anymore. You need to install quantlib with custom configuration `-DQL_HIGH_RESOLUTION_DATE` for cmake.
-
-If you want to install `QuantLib` from the source, please look up the instruction [here](http://quantlib.org/install/macosx.shtml). Be careful, when using `Homebrew` to install, you need to replace all the `/opt/local/` in the instruction with `/usr/local/`.
-
+`brew install quantlib --with-intraday` no longer works, and it does not come with the intraday feature anymore. You need to install quantlib with custom configuration `-DQL_HIGH_RESOLUTION_DATE` for cmake.
 
 
 

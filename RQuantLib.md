@@ -31,7 +31,7 @@ install.packages("RQuantLib", type="binary")
 
 **Note:**
 
-(4) `brew install quantlib --with-intraday` no longer works, and it does not come with the intraday feature anymore. You need to install quantlib with custom configuration -DQL_HIGH_RESOLUTION_DATE for cmake.
+(4) `brew install quantlib --with-intraday` no longer works, and it does not come with the intraday feature anymore. You need to install quantlib with custom configuration `-DQL_HIGH_RESOLUTION_DATE` for cmake.
 
 If you want to install `QuantLib` from the source, please look up the instruction [here](http://quantlib.org/install/macosx.shtml). Be careful, when using `Homebrew` to install, you need to replace all the `/opt/local/` in the instruction with `/usr/local/`.
 

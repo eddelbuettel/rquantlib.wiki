@@ -22,7 +22,7 @@ install.packages("RQuantLib", type="binary")
 1. Ensure that Apple’s Command Line Tools for Xcode (which includes clang) are installed.
 1. Open the [terminal](https://en.wikipedia.org/wiki/Apple_Terminal), where you need to execute the commands;
 1. Install [Homebrew](http://brew.sh), so that you can use Homebrew to manage packages on OSX:  
-   `/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
+   `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
 1. `brew install boost` to install [boost](http://www.boost.org) (a C++ library needed by `QuantLib`). You might need to accept the license of XCode or install XCode, just follow the message that pops up in the terminal;
 1. In R console, install with
 ```r

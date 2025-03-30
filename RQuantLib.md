@@ -20,11 +20,11 @@ install.packages("RQuantLib", type="binary")
 ### MacOS
 
 1. Ensure that Apple’s Command Line Tools for Xcode (which includes clang) are installed.
-1. Open the [terminal](https://en.wikipedia.org/wiki/Apple_Terminal), where you need to execute the commands;
-1. Install [Homebrew](http://brew.sh), so that you can use Homebrew to manage packages on OSX:  
+2. If you use (or wish to use) HomeBrew, open the [terminal](https://en.wikipedia.org/wiki/Apple_Terminal), where you need to execute the commands;
+2a. Install [Homebrew](http://brew.sh), so that you can use Homebrew to manage packages on OSX:  
    `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
-1. `brew install boost` to install [boost](http://www.boost.org) (a C++ library needed by `QuantLib`). You might need to accept the license of XCode or install XCode, just follow the message that pops up in the terminal;
-1. In R console, install with
+2b. `brew install boost` to install [boost](http://www.boost.org) (a C++ library needed by `QuantLib`). You might need to accept the license of XCode or install XCode, just follow the message that pops up in the terminal;
+2c. In R console, install with
 ```r
 install.packages(
   "RQuantLib", 
@@ -35,6 +35,12 @@ install.packages(
     c("CPPFLAGS='-DQL_HIGH_RESOLUTION_DATE'") # for intraday calculations
 )
 ```
+3. If you directly installed R using R package installer at cran.r-project.org, download install.libs as described at mac.r-project.org/bin.  In an R session (you may need to run sudo R from terminal),
+```r
+install.libs("QuantLib") #also installs boost
+install.packages("RQuantLib", type = "source", configure.vars = c("CPPFLAGS='-DQL_HIGH_RESOLUTION_DATE'"))
+```
+ 
 **Note:**
 
 `brew install quantlib --with-intraday` no longer works, and it does not come with the intraday feature anymore. You need to install quantlib with custom configuration `-DQL_HIGH_RESOLUTION_DATE` for cmake.
